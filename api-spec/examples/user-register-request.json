@@ -1,0 +1,8 @@
+{
+  "email": "ivan.petrenko@example.com",
+  "password": "SecurePass123!",
+  "firstName": "Іван",
+  "lastName": "Петренко",
+  "phone": "+380501234567",
+  "birthDate": "1990-05-15"
+}

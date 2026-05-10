@@ -1,0 +1,62 @@
+#%RAML 1.0 DataType
+# DataType: User
+# Призначення: профіль пацієнта, що повертається у відповідях API.
+# Поле password ніколи не включається у відповідь (write-only при реєстрації).
+displayName: User
+description: Профіль пацієнта системи MedBook.
+
+type: object
+properties:
+  id:
+    type: string
+    pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    description: Унікальний UUID пацієнта. Генерується сервером.
+    required: true
+    (semantics): identifier
+  email:
+    type: string
+    minLength: 5
+    maxLength: 254
+    description: Email адреса. Використовується для логіну та нотифікацій.
+    required: true
+  firstName:
+    type: string
+    minLength: 1
+    maxLength: 100
+    description: Ім'я пацієнта.
+    required: true
+  lastName:
+    type: string
+    minLength: 1
+    maxLength: 100
+    description: Прізвище пацієнта.
+    required: true
+  phone:
+    type: string
+    pattern: "^\\+[1-9]\\d{7,14}$"
+    description: Номер телефону у форматі E.164 (напр. +380501234567).
+    required: false
+  birthDate:
+    type: string
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+    description: Дата народження у форматі YYYY-MM-DD.
+    required: false
+  role:
+    type: string
+    enum: [patient, admin]
+    description: Роль користувача. Встановлюється сервером, не може бути змінена клієнтом.
+    required: true
+  createdAt:
+    type: string
+    description: Дата та час реєстрації (ISO 8601).
+    required: true
+
+example:
+  id: "a1b2c3d4-e5f6-4789-abcd-ef0123456789"
+  email: "ivan.petrenko@example.com"
+  firstName: "Іван"
+  lastName: "Петренко"
+  phone: "+380501234567"
+  birthDate: "1990-05-15"
+  role: "patient"
+  createdAt: "2026-01-10T09:30:00Z"

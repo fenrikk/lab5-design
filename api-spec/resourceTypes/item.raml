@@ -1,0 +1,58 @@
+#%RAML 1.0 ResourceType
+# ResourceType: item
+# Призначення: шаблон для ресурсів-елементів (один запис: GET, PUT, DELETE).
+# Параметри:
+#   itemTypeName — назва типу даних
+# Використання: type: { item: { itemTypeName: Appointment } }
+usage: Застосовується до ресурсів, що представляють окремий елемент за ідентифікатором.
+
+get:
+  description: Отримати один елемент типу <<itemTypeName>>.
+  responses:
+    200:
+      body:
+        application/json:
+          type: <<itemTypeName>>
+    404:
+      description: Елемент не знайдено.
+      body:
+        application/json:
+          properties:
+            status: integer
+            error: string
+            message: string
+
+put:
+  description: Оновити елемент типу <<itemTypeName>>.
+  responses:
+    200:
+      body:
+        application/json:
+          type: <<itemTypeName>>
+    400:
+      body:
+        application/json:
+          properties:
+            status: integer
+            error: string
+            message: string
+    404:
+      body:
+        application/json:
+          properties:
+            status: integer
+            error: string
+            message: string
+
+delete:
+  description: Видалити елемент типу <<itemTypeName>>.
+  responses:
+    204:
+      description: Елемент успішно видалено.
+    404:
+      body:
+        application/json:
+          properties:
+            status: integer
+            error: string
+            message: string

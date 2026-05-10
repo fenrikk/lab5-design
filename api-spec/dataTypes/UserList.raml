@@ -1,0 +1,17 @@
+#%RAML 1.0 DataType
+displayName: UserList
+description: Пагінований список пацієнтів.
+type: object
+properties:
+  data:
+    type: array
+    items: !include User.raml
+    required: true
+  pagination:
+    type: object
+    required: true
+    properties:
+      page: integer
+      limit: integer
+      total: integer
+      totalPages: integer

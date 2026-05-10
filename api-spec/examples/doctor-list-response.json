@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "id": "d9e8f7a6-b5c4-4321-9876-fedcba012345",
+      "firstName": "Олена",
+      "lastName": "Коваленко",
+      "specialization": "Cardiology",
+      "licenseNumber": "UA-MED-2018-00421",
+      "bio": "Кардіолог вищої категорії, 15 років досвіду.",
+      "photoUrl": "https://cdn.medbook.example.com/photos/dr-kovalenko.jpg",
+      "isActive": true
+    },
+    {
+      "id": "b2c3d4e5-f6a7-4890-1234-567890abcdef",
+      "firstName": "Микола",
+      "lastName": "Сидоренко",
+      "specialization": "General Practice",
+      "licenseNumber": "UA-MED-2015-00189",
+      "bio": "Терапевт, ведення хронічних захворювань, профілактика.",
+      "photoUrl": "https://cdn.medbook.example.com/photos/dr-sydorenko.jpg",
+      "isActive": true
+    },
+    {
+      "id": "e4f5a6b7-c8d9-4012-3456-789012345678",
+      "firstName": "Тетяна",
+      "lastName": "Бойко",
+      "specialization": "Neurology",
+      "licenseNumber": "UA-MED-2020-00563",
+      "bio": "Невролог, діагностика та лікування неврологічних розладів.",
+      "photoUrl": null,
+      "isActive": true
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 3,
+    "totalPages": 1
+  }
+}

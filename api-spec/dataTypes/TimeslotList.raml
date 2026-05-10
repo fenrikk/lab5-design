@@ -1,0 +1,17 @@
+#%RAML 1.0 DataType
+displayName: TimeslotList
+description: Пагінований список часових слотів.
+type: object
+properties:
+  data:
+    type: array
+    items: !include Timeslot.raml
+    required: true
+  pagination:
+    type: object
+    required: true
+    properties:
+      page: integer
+      limit: integer
+      total: integer
+      totalPages: integer

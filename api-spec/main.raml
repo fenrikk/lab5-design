@@ -1,0 +1,402 @@
+#%RAML 1.0
+title: MedBook Appointment API
+version: v1
+baseUri: https://api.medbook.example.com/{version}
+mediaType: application/json
+description: |
+  REST API системи онлайн-запису до лікаря MedBook.
+  Підтримує управління пацієнтами, каталог лікарів,
+  часові слоти та записи на прийом.
+
+uses:
+  security: securitySchemes/jwt-bearer.raml
+  types: dataTypes/types.raml
+
+traits:
+  pageable: !include traits/pageable.raml
+  secured: !include traits/secured.raml
+  searchable: !include traits/searchable.raml
+
+resourceTypes:
+  collection: !include resourceTypes/collection.raml
+  item: !include resourceTypes/item.raml
+
+# ─────────────────────────────────────────────
+# /users
+# ─────────────────────────────────────────────
+/users:
+  description: Управління акаунтами пацієнтів.
+
+  /register:
+    post:
+      description: Реєстрація нового пацієнта.
+      body:
+        application/json:
+          type: !include dataTypes/UserRegisterRequest.raml
+          example: !include examples/user-register-request.json
+      responses:
+        201:
+          description: Акаунт успішно створено.
+          body:
+            application/json:
+              type: !include dataTypes/User.raml
+        400:
+          description: Невалідні вхідні дані.
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml
+              example: !include examples/error-400-response.json
+
+  /login:
+    post:
+      description: Автентифікація пацієнта; повертає JWT.
+      body:
+        application/json:
+          type: !include dataTypes/UserLoginRequest.raml
+          example: !include examples/user-login-request.json
+      responses:
+        200:
+          description: Успішна автентифікація.
+          body:
+            application/json:
+              type: !include dataTypes/AuthResponse.raml
+              example: !include examples/user-login-response.json
+        401:
+          description: Невірні облікові дані.
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml
+
+  /me:
+    description: Профіль поточного авторизованого пацієнта.
+    get:
+      is: [secured]
+      description: Отримати власний профіль.
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include dataTypes/User.raml
+    put:
+      is: [secured]
+      description: Оновити власний профіль.
+      body:
+        application/json:
+          type: !include dataTypes/UserUpdateRequest.raml
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include dataTypes/User.raml
+        400:
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml
+    delete:
+      is: [secured]
+      description: Видалити власний акаунт.
+      responses:
+        204:
+          description: Акаунт видалено.
+
+  get:
+    is: [secured, pageable, searchable]
+    description: |
+      Список усіх пацієнтів. Доступно тільки для role:admin.
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include dataTypes/UserList.raml
+      403:
+        body:
+          application/json:
+            type: !include dataTypes/ErrorResponse.raml
+
+  /{userId}:
+    uriParameters:
+      userId:
+        type: string
+        description: UUID пацієнта.
+    get:
+      is: [secured]
+      description: Профіль конкретного пацієнта (role:admin).
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include dataTypes/User.raml
+        404:
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml
+
+# ─────────────────────────────────────────────
+# /doctors
+# ─────────────────────────────────────────────
+/doctors:
+  description: Каталог лікарів із фільтрацією за спеціалізацією.
+
+  get:
+    is: [pageable]
+    description: Публічний список лікарів.
+    queryParameters:
+      specialization:
+        type: string
+        required: false
+        description: Фільтр за спеціалізацією (напр. cardiology).
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include dataTypes/DoctorList.raml
+            example: !include examples/doctor-list-response.json
+
+  post:
+    is: [secured]
+    description: Додати нового лікаря (role:admin).
+    body:
+      application/json:
+        type: !include dataTypes/DoctorCreateRequest.raml
+    responses:
+      201:
+        body:
+          application/json:
+            type: !include dataTypes/Doctor.raml
+      400:
+        body:
+          application/json:
+            type: !include dataTypes/ErrorResponse.raml
+
+  /{doctorId}:
+    uriParameters:
+      doctorId:
+        type: string
+        description: UUID лікаря.
+
+    get:
+      description: Деталі про конкретного лікаря (публічно).
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include dataTypes/Doctor.raml
+        404:
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml
+
+    put:
+      is: [secured]
+      description: Оновити дані лікаря (role:admin).
+      body:
+        application/json:
+          type: !include dataTypes/DoctorCreateRequest.raml
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include dataTypes/Doctor.raml
+
+    /timeslots:
+      get:
+        is: [pageable]
+        description: Вільні часові слоти лікаря (публічно).
+        queryParameters:
+          date:
+            type: string
+            pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+            required: false
+            description: Фільтр за датою (YYYY-MM-DD).
+        responses:
+          200:
+            body:
+              application/json:
+                type: !include dataTypes/TimeslotList.raml
+
+# ─────────────────────────────────────────────
+# /appointments
+# ─────────────────────────────────────────────
+/appointments:
+  description: Управління записами пацієнтів на прийом.
+
+  get:
+    is: [secured, pageable]
+    description: Список власних записів поточного пацієнта.
+    queryParameters:
+      status:
+        type: string
+        enum: [upcoming, completed, cancelled]
+        required: false
+        description: Фільтр за статусом запису.
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include dataTypes/AppointmentList.raml
+
+  post:
+    is: [secured]
+    description: Створити новий запис на прийом.
+    body:
+      application/json:
+        type: !include dataTypes/AppointmentCreateRequest.raml
+        example: !include examples/appointment-create-request.json
+    responses:
+      201:
+        body:
+          application/json:
+            type: !include dataTypes/Appointment.raml
+            example: !include examples/appointment-response.json
+      409:
+        description: Слот вже зайнятий іншим пацієнтом.
+        body:
+          application/json:
+            type: !include dataTypes/ErrorResponse.raml
+            example: !include examples/error-409-response.json
+      404:
+        description: Лікаря або слот не знайдено.
+        body:
+          application/json:
+            type: !include dataTypes/ErrorResponse.raml
+
+  /{appointmentId}:
+    uriParameters:
+      appointmentId:
+        type: string
+        description: UUID запису на прийом.
+
+    get:
+      is: [secured]
+      description: Деталі конкретного запису.
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include dataTypes/Appointment.raml
+        404:
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml
+
+    put:
+      is: [secured]
+      description: Перенести запис на інший часовий слот.
+      body:
+        application/json:
+          type: !include dataTypes/AppointmentRescheduleRequest.raml
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include dataTypes/Appointment.raml
+        409:
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml
+        422:
+          description: Неможливо перенести завершений або скасований запис.
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml
+
+    patch:
+      is: [secured]
+      description: Скасувати запис (змінити статус на cancelled).
+      body:
+        application/json:
+          properties:
+            status:
+              type: string
+              enum: [cancelled]
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include dataTypes/Appointment.raml
+        422:
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml
+
+  /admin/all:
+    get:
+      is: [secured, pageable]
+      description: Всі записи системи (role:admin).
+      queryParameters:
+        doctorId:
+          type: string
+          required: false
+        status:
+          type: string
+          enum: [upcoming, completed, cancelled]
+          required: false
+        date:
+          type: string
+          required: false
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include dataTypes/AppointmentList.raml
+        403:
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml
+
+# ─────────────────────────────────────────────
+# /timeslots
+# ─────────────────────────────────────────────
+/timeslots:
+  description: Адміністративне управління часовими слотами лікарів.
+
+  get:
+    is: [secured, pageable]
+    description: Список слотів із фільтрами (role:admin).
+    queryParameters:
+      doctorId:
+        type: string
+        required: false
+      date:
+        type: string
+        required: false
+      isAvailable:
+        type: boolean
+        required: false
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include dataTypes/TimeslotList.raml
+
+  post:
+    is: [secured]
+    description: Створити один або кілька часових слотів (role:admin).
+    body:
+      application/json:
+        type: !include dataTypes/TimeslotCreateRequest.raml
+    responses:
+      201:
+        body:
+          application/json:
+            type: !include dataTypes/TimeslotList.raml
+      400:
+        body:
+          application/json:
+            type: !include dataTypes/ErrorResponse.raml
+
+  /{timeslotId}:
+    uriParameters:
+      timeslotId:
+        type: string
+        description: UUID часового слота.
+    delete:
+      is: [secured]
+      description: Заблокувати / видалити слот (role:admin).
+      responses:
+        204:
+          description: Слот видалено.
+        404:
+          body:
+            application/json:
+              type: !include dataTypes/ErrorResponse.raml

@@ -1,0 +1,63 @@
+#%RAML 1.0 DataType
+# DataType: ErrorResponse
+# Призначення: уніфікований формат відповіді при помилці (4xx, 5xx).
+# Машинозчитуваний код error дозволяє клієнту обробляти помилки програмно.
+displayName: ErrorResponse
+description: |
+  Стандартна відповідь API при виникненні помилки.
+  Використовується для всіх відповідей з кодами 4xx та 5xx.
+
+type: object
+properties:
+  status:
+    type: integer
+    description: HTTP-код статусу (400, 401, 403, 404, 409, 422, 500).
+    required: true
+    minimum: 400
+    maximum: 599
+  error:
+    type: string
+    description: |
+      Машинозчитуваний ідентифікатор помилки.
+      Можливі значення:
+        VALIDATION_ERROR         — невалідні вхідні дані (400)
+        UNAUTHORIZED             — відсутній або невалідний токен (401)
+        TOKEN_EXPIRED            — токен прострочений (401)
+        FORBIDDEN                — недостатньо прав (403)
+        NOT_FOUND                — ресурс не знайдено (404)
+        SLOT_ALREADY_TAKEN       — слот зайнятий (409)
+        CANNOT_MODIFY_PAST       — неможливо змінити минулий запис (422)
+        INTERNAL_SERVER_ERROR    — внутрішня помилка сервера (500)
+    required: true
+  message:
+    type: string
+    description: Людиночитуване пояснення помилки. Для відображення користувачу.
+    required: true
+  timestamp:
+    type: string
+    description: Час виникнення помилки (ISO 8601).
+    required: true
+  path:
+    type: string
+    description: Шлях запиту, що спричинив помилку.
+    required: false
+
+examples:
+  validation:
+    status: 400
+    error: "VALIDATION_ERROR"
+    message: "Field 'email' must be a valid email address."
+    timestamp: "2026-05-10T14:25:00Z"
+    path: "/v1/users/register"
+  conflict:
+    status: 409
+    error: "SLOT_ALREADY_TAKEN"
+    message: "The selected timeslot is no longer available. Please choose another time."
+    timestamp: "2026-05-10T14:30:00Z"
+    path: "/v1/appointments"
+  notFound:
+    status: 404
+    error: "NOT_FOUND"
+    message: "Doctor with id 'd9e8f7a6-...' was not found."
+    timestamp: "2026-05-10T14:28:00Z"
+    path: "/v1/doctors/d9e8f7a6-invalid"

@@ -1,0 +1,7 @@
+{
+  "status": 409,
+  "error": "SLOT_ALREADY_TAKEN",
+  "message": "The selected timeslot is no longer available. Please choose another time.",
+  "timestamp": "2026-05-10T14:30:00Z",
+  "path": "/v1/appointments"
+}

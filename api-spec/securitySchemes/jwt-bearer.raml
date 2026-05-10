@@ -1,0 +1,69 @@
+#%RAML 1.0 SecurityScheme
+# SecurityScheme: jwt-bearer
+# Призначення: описує механізм автентифікації через JWT Bearer токен.
+# Використання: securedBy: [jwt-bearer]
+type: Pass Through
+description: |
+  JWT Bearer Token автентифікація.
+
+  Клієнт отримує accessToken через POST /users/login.
+  Токен передається у заголовку Authorization кожного захищеного запиту.
+
+  Алгоритм підпису: HS256
+  Час дії accessToken: 15 хвилин
+  Час дії refreshToken: 7 днів
+
+  При закінченні терміну accessToken клієнт виконує оновлення через
+  POST /users/token/refresh із refreshToken у тілі запиту.
+
+describedBy:
+  headers:
+    Authorization:
+      description: |
+        Заголовок авторизації.
+        Формат: Bearer <JWT_ACCESS_TOKEN>
+      type: string
+      pattern: "^Bearer [A-Za-z0-9\\-_\\.]+$"
+      example: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLXV1aWQiLCJyb2xlIjoicGF0aWVudCIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAwMDAwOTAwfQ.signature"
+
+  responses:
+    401:
+      description: |
+        Токен відсутній, прострочений, підпис невалідний
+        або токен використано після logout (blacklist).
+      body:
+        application/json:
+          properties:
+            status:
+              type: integer
+              example: 401
+            error:
+              type: string
+              enum: [UNAUTHORIZED, TOKEN_EXPIRED, TOKEN_INVALID]
+            message:
+              type: string
+            timestamp:
+              type: string
+              (format): date-time
+    403:
+      description: |
+        Токен дійсний, але роль користувача не має доступу до ресурсу.
+        Наприклад, пацієнт намагається зайти в admin-ресурс.
+      body:
+        application/json:
+          properties:
+            status:
+              type: integer
+              example: 403
+            error:
+              type: string
+              example: FORBIDDEN
+            message:
+              type: string
+            timestamp:
+              type: string
+              (format): date-time
+
+settings:
+  signatures:
+    - HS256

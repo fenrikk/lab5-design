@@ -1,0 +1,11 @@
+#%RAML 1.0 Library
+# Library: types
+# Призначення: єдина точка імпорту всіх типів даних для main.raml.
+usage: Централізований реєстр типів даних MedBook API.
+
+types:
+  User: !include User.raml
+  Doctor: !include Doctor.raml
+  Appointment: !include Appointment.raml
+  Timeslot: !include Timeslot.raml
+  ErrorResponse: !include ErrorResponse.raml

@@ -1,0 +1,26 @@
+#%RAML 1.0 DataType
+displayName: DoctorCreateRequest
+description: Тіло запиту для створення або оновлення профілю лікаря (role:admin).
+type: object
+properties:
+  firstName:
+    type: string
+    required: true
+  lastName:
+    type: string
+    required: true
+  specialization:
+    type: string
+    required: true
+  licenseNumber:
+    type: string
+    required: true
+  bio:
+    type: string
+    required: false
+  photoUrl:
+    type: string
+    required: false
+  isActive:
+    type: boolean
+    required: true

@@ -1,0 +1,14 @@
+#%RAML 1.0 Trait
+# Trait: searchable
+# Призначення: додає query-параметр повнотекстового пошуку.
+# Використання: is: [searchable]
+usage: Застосовується до GET-ресурсів, що підтримують пошук за текстом.
+
+queryParameters:
+  search:
+    type: string
+    required: false
+    minLength: 1
+    maxLength: 100
+    description: Рядок пошуку. Застосовується до імені, прізвища або email.
+    example: "Іванен"

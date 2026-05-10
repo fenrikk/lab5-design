@@ -1,0 +1,51 @@
+#%RAML 1.0 DataType
+# DataType: Appointment
+# Призначення: запис пацієнта на прийом до лікаря.
+displayName: Appointment
+description: Запис на прийом до лікаря.
+
+type: object
+properties:
+  id:
+    type: string
+    description: Унікальний UUID запису.
+    required: true
+  patientId:
+    type: string
+    description: UUID пацієнта. Встановлюється сервером із JWT-токена.
+    required: true
+  doctorId:
+    type: string
+    description: UUID лікаря, до якого здійснюється запис.
+    required: true
+  timeslotId:
+    type: string
+    description: UUID часового слота, який займає цей запис.
+    required: true
+  status:
+    type: string
+    enum: [upcoming, completed, cancelled]
+    description: |
+      Поточний статус запису.
+      upcoming   — майбутній прийом
+      completed  — прийом відбувся
+      cancelled  — пацієнт або адмін скасував
+    required: true
+  notes:
+    type: string
+    maxLength: 500
+    description: Примітки пацієнта до прийому (скарги, побажання).
+    required: false
+  createdAt:
+    type: string
+    description: Дата та час створення запису (ISO 8601).
+    required: true
+
+example:
+  id: "f1e2d3c4-b5a6-4789-9012-345678abcdef"
+  patientId: "a1b2c3d4-e5f6-4789-abcd-ef0123456789"
+  doctorId: "d9e8f7a6-b5c4-4321-9876-fedcba012345"
+  timeslotId: "c7b8a9d0-e1f2-4567-8901-234567890abc"
+  status: "upcoming"
+  notes: "Турбує біль у грудях після фізичного навантаження."
+  createdAt: "2026-05-10T14:22:00Z"

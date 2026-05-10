@@ -1,0 +1,54 @@
+#%RAML 1.0 DataType
+# DataType: Doctor
+# Призначення: представлення лікаря у публічному каталозі.
+displayName: Doctor
+description: Профіль лікаря системи MedBook.
+
+type: object
+properties:
+  id:
+    type: string
+    description: Унікальний UUID лікаря.
+    required: true
+  firstName:
+    type: string
+    maxLength: 100
+    description: Ім'я лікаря.
+    required: true
+  lastName:
+    type: string
+    maxLength: 100
+    description: Прізвище лікаря.
+    required: true
+  specialization:
+    type: string
+    maxLength: 100
+    description: Медична спеціалізація (напр. Cardiology, General Practice).
+    required: true
+  licenseNumber:
+    type: string
+    description: Номер медичної ліцензії.
+    required: true
+  bio:
+    type: string
+    maxLength: 1000
+    description: Короткий опис досвіду та кваліфікацій.
+    required: false
+  photoUrl:
+    type: string
+    description: URL фотографії лікаря.
+    required: false
+  isActive:
+    type: boolean
+    description: Чи приймає лікар пацієнтів зараз.
+    required: true
+
+example:
+  id: "d9e8f7a6-b5c4-4321-9876-fedcba012345"
+  firstName: "Олена"
+  lastName: "Коваленко"
+  specialization: "Cardiology"
+  licenseNumber: "UA-MED-2018-00421"
+  bio: "Кардіолог вищої категорії, 15 років досвіду. Спеціалізується на серцевій недостатності та аритміях."
+  photoUrl: "https://cdn.medbook.example.com/photos/dr-kovalenko.jpg"
+  isActive: true

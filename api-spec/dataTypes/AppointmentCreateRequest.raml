@@ -1,0 +1,18 @@
+#%RAML 1.0 DataType
+displayName: AppointmentCreateRequest
+description: Тіло запиту для створення нового запису на прийом.
+type: object
+properties:
+  doctorId:
+    type: string
+    description: UUID лікаря.
+    required: true
+  timeslotId:
+    type: string
+    description: UUID обраного вільного часового слота.
+    required: true
+  notes:
+    type: string
+    maxLength: 500
+    description: Примітки пацієнта (не обов'язково).
+    required: false

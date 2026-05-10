@@ -1,0 +1,26 @@
+#%RAML 1.0 DataType
+displayName: TimeslotCreateRequest
+description: |
+  Тіло запиту для створення одного або кількох часових слотів.
+  Можна передати масив слотів для генерації розкладу одним запитом.
+type: object
+properties:
+  doctorId:
+    type: string
+    description: UUID лікаря.
+    required: true
+  slots:
+    type: array
+    required: true
+    description: Масив часових інтервалів для створення.
+    items:
+      type: object
+      properties:
+        startTime:
+          type: string
+          description: Час початку (ISO 8601).
+          required: true
+        endTime:
+          type: string
+          description: Час закінчення (ISO 8601).
+          required: true

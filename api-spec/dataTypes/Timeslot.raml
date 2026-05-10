@@ -1,0 +1,35 @@
+#%RAML 1.0 DataType
+# DataType: Timeslot
+# Призначення: часовий слот у розкладі лікаря.
+displayName: Timeslot
+description: Часовий слот у розкладі прийому лікаря.
+
+type: object
+properties:
+  id:
+    type: string
+    description: Унікальний UUID слота.
+    required: true
+  doctorId:
+    type: string
+    description: UUID лікаря, якому належить слот.
+    required: true
+  startTime:
+    type: string
+    description: Час початку прийому (ISO 8601, UTC).
+    required: true
+  endTime:
+    type: string
+    description: Час закінчення прийому (ISO 8601, UTC).
+    required: true
+  isAvailable:
+    type: boolean
+    description: Чи вільний слот для запису. Встановлюється сервером.
+    required: true
+
+example:
+  id: "c7b8a9d0-e1f2-4567-8901-234567890abc"
+  doctorId: "d9e8f7a6-b5c4-4321-9876-fedcba012345"
+  startTime: "2026-05-20T10:00:00Z"
+  endTime: "2026-05-20T10:30:00Z"
+  isAvailable: true

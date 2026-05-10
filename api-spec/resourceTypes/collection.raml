@@ -1,0 +1,44 @@
+#%RAML 1.0 ResourceType
+# ResourceType: collection
+# Призначення: шаблон для ресурсів-колекцій (список + створення).
+# Параметри:
+#   resourcePathName — назва ресурсу (напр. users, doctors)
+#   itemTypeName     — назва типу даних одного елемента
+# Використання: type: { collection: { resourcePathName: users, itemTypeName: User } }
+usage: Застосовується до ресурсів, що представляють колекції (підтримують GET list та POST create).
+
+get:
+  description: Отримати список <<resourcePathName>>.
+  responses:
+    200:
+      description: Список <<resourcePathName>> успішно повернено.
+      body:
+        application/json:
+          properties:
+            data:
+              type: array
+              items:
+                type: <<itemTypeName>>
+            pagination:
+              properties:
+                page: integer
+                limit: integer
+                total: integer
+                totalPages: integer
+
+post:
+  description: Створити новий елемент у колекції <<resourcePathName>>.
+  responses:
+    201:
+      description: Елемент успішно створено.
+      body:
+        application/json:
+          type: <<itemTypeName>>
+    400:
+      description: Невалідні вхідні дані.
+      body:
+        application/json:
+          properties:
+            status: integer
+            error: string
+            message: string

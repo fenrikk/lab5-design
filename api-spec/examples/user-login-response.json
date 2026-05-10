@@ -1,0 +1,15 @@
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhMWIyYzNkNC1lNWY2LTQ3ODktYWJjZC1lZjAxMjM0NTY3ODkiLCJyb2xlIjoicGF0aWVudCIsImlhdCI6MTc0NzA2MDAwMCwiZXhwIjoxNzQ3MDYwOTAwfQ.mock_signature",
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhMWIyYzNkNC1lNWY2LTQ3ODktYWJjZC1lZjAxMjM0NTY3ODkiLCJ0eXBlIjoicmVmcmVzaCIsImV4cCI6MTc0NzY2NDgwMH0.mock_refresh_signature",
+  "expiresIn": 900,
+  "user": {
+    "id": "a1b2c3d4-e5f6-4789-abcd-ef0123456789",
+    "email": "ivan.petrenko@example.com",
+    "firstName": "Іван",
+    "lastName": "Петренко",
+    "phone": "+380501234567",
+    "birthDate": "1990-05-15",
+    "role": "patient",
+    "createdAt": "2026-01-10T09:30:00Z"
+  }
+}

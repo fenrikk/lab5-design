@@ -1,0 +1,9 @@
+#%RAML 1.0 DataType
+displayName: AppointmentRescheduleRequest
+description: Тіло запиту для перенесення запису на інший часовий слот.
+type: object
+properties:
+  timeslotId:
+    type: string
+    description: UUID нового часового слота.
+    required: true

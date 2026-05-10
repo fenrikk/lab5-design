@@ -1,0 +1,7 @@
+{
+  "status": 400,
+  "error": "VALIDATION_ERROR",
+  "message": "Field 'email' must be a valid email address.",
+  "timestamp": "2026-05-10T14:25:00Z",
+  "path": "/v1/users/register"
+}
